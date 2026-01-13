@@ -1,0 +1,237 @@
+/**
+ * SISTEMA DE DESIGN: DEFINIÇÃO DE TOKENS
+ */
+:root {
+    --gold: #c5a040;
+    --gold-dark: #a68532;
+    --dark: #222;
+    --bg-light: #f4f4f4;
+    --white: #ffffff;
+    --error: #c62828;
+    --success: #2e7d32;
+    --info: #1976d2;
+    --warning: #f57c00;
+    --gray-light: #f8f9fa;
+    --gray-border: #e0e0e0;
+}
+
+/* Configuração base */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    background: var(--bg-light); 
+    color: var(--dark);
+}
+
+.container { 
+    padding: 40px; 
+    max-width: 1400px; 
+    margin: 0 auto; 
+}
+
+.header-title { margin-bottom: 30px; }
+.header-title h2 { 
+    border-left: 5px solid var(--gold); 
+    padding-left: 15px; 
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+/**
+ * LAYOUT: GRID
+ */
+.reservas-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 2.5fr; 
+    gap: 30px; 
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .reservas-grid { grid-template-columns: 1fr; }
+}
+
+/**
+ * COMPONENTES: CARDS
+ */
+.card-reserva, .card-lista { 
+    background: var(--white); 
+    padding: 25px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+    transition: box-shadow 0.3s;
+}
+
+.card-reserva h3, .card-lista h3 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+/**
+ * FORMULÁRIOS
+ */
+.input-group { margin-bottom: 20px; }
+.input-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    font-size: 0.9rem;
+}
+
+.input-group select,
+.input-group input { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 2px solid var(--gray-border); 
+    border-radius: 6px; 
+    background-color: #fafafa;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group select:focus,
+.input-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(197, 160, 64, 0.1);
+}
+
+.input-group select:disabled, 
+.input-group input:disabled {
+    background-color: #f1f1f1;
+    color: #888;
+    cursor: not-allowed;
+    border-color: #ddd;
+}
+
+/**
+ * BOTÕES
+ */
+.btn-reserva { 
+    width: 100%; 
+    background: var(--gold); 
+    color: white; 
+    border: none; 
+    padding: 15px; 
+    cursor: pointer; 
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.btn-reserva:hover { 
+    background: var(--gold-dark); 
+    transform: translateY(-2px);
+}
+
+/**
+ * TABELAS
+ */
+.table-container { overflow-x: auto; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; min-width: 800px; }
+thead { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); }
+th { text-align: left; padding: 15px; color: white; font-size: 0.85rem; text-transform: uppercase; }
+td { padding: 15px; border-bottom: 1px solid #eee; }
+
+/**
+ * STATUS BADGES
+ */
+.status-badge { 
+    display: inline-block;
+    padding: 6px 14px; 
+    border-radius: 20px; 
+    font-size: 0.8rem; 
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.status-badge.ativo { background: #e3f2fd; color: var(--info); border: 1px solid #bbdefb; }
+.status-badge.devolvido { background: #e8f5e9; color: var(--success); border: 1px solid #c8e6c9; }
+
+/**
+ * SISTEMA DE MODAL (EDIÇÃO DE RESERVA)
+ */
+.modal-overlay {
+    /* IMPORTANTE: deve estar como display: none e position fixed */
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999; /* Aumentado para garantir que fica por cima de tudo */
+    justify-content: center;
+    align-items: center;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* CLASSE QUE O JS ATIVA: Adicionado !important para forçar a abertura */
+.modal-overlay.active { 
+    display: flex !important; 
+}
+
+.modal-box {
+    background: var(--white);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-header {
+    background: var(--gray-light);
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal-header h3 { margin: 0; color: var(--dark); font-size: 1.2rem; }
+
+.modal-footer {
+    padding: 15px 25px;
+    background: var(--gray-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--gray-border);
+}
+
+.btn-save-modal {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-cancel-modal {
+    background: #e0e0e0;
+    color: #444;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-modal-padding { padding: 25px; }
+
+.status-select-edit {
+    border: 2px solid var(--gold) !important;
+    background-color: #fff9e6 !important;
+    font-weight: bold;
+}
+
+/* ANIMAÇÕES */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}

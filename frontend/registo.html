@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo - UD Mozelos</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Criar Conta</h2>
+        <form id="form-registo">
+            <input type="text" id="reg-nome" placeholder="Nome Completo" required>
+            <input type="email" id="reg-email" placeholder="Email" required>
+            <input type="password" id="reg-pass" placeholder="Password" required>
+            <select id="reg-cargo" title="Selecione o seu cargo" required>
+                <option value="" disabled selected>Selecionar Cargo</option>
+                <option value="funcionario">Funcionário</option>
+            </select>
+            <button type="submit">Registar</button>
+            <a href="login.html" class="link">Já tenho conta? Login</a>
+        </form>
+    </div>
+    <script src="js/registo.js"></script>
+</body>
+</html>

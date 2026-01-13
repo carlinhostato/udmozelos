@@ -1,0 +1,315 @@
+/**
+ * VARIÁVEIS DE CORES - UD MOZELOS
+ */
+:root {
+    --gold: #c5a040;
+    --gold-dark: #a38233;
+    --gold-bright: #d4af37;
+    --dark-bg: #333333;
+    --dark-blue: #2c3e50;
+    --light-bg: #f4f4f4;
+    --white: #ffffff;
+    --danger: #e74c3c;
+    --danger-dark: #c0392b;
+}
+
+/* Configurações Globais */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+/**
+ * COMPONENTE: NAVBAR (VERSÃO AMARELA)
+ */
+.navbar-gold {
+    background-color: var(--gold);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo-main { 
+    width: 80px; 
+}
+
+.navbar-gold .club-name { 
+    font-size: 1.2rem; 
+    font-weight: 600; 
+    color: white;
+    margin-left: 10px;
+}
+
+.user-panel { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.navbar-gold .user-link { 
+    color: white; 
+    text-decoration: underline; 
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-logout-red {
+    background: var(--danger);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-logout-red:hover {
+    background: var(--danger-dark);
+    transform: scale(1.05);
+}
+
+/**
+ * PAINEL EXCLUSIVO DO FUNDADOR
+ */
+.painel-fundador-box {
+    display: none; /* Controlado via JS */
+    background: #fffdf5;
+    border: 2px solid var(--gold);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.painel-fundador-box h3 { 
+    color: var(--gold); 
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fundador-flex { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 15px; 
+}
+
+#email-promover { 
+    flex: 1; 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-fundador { 
+    background: var(--gold); 
+    color: white; 
+    border: none; 
+    padding: 10px 25px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-fundador:hover { 
+    background: var(--gold-dark); 
+    transform: translateY(-2px);
+}
+
+/**
+ * LAYOUT PRINCIPAL
+ */
+.container { 
+    padding: 40px 10%; 
+}
+
+.search-container input {
+    width: 350px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.search-container input:focus {
+    border-color: var(--gold);
+    outline: none;
+    box-shadow: 0 0 8px rgba(184, 134, 11, 0.2);
+}
+
+/**
+ * GRID DE ESTATÍSTICAS
+ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card-stat {
+    background: var(--white);
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-stat h3 { 
+    color: var(--gold); 
+    font-size: 1.1rem; 
+    margin-top: 0;
+}
+
+.card-stat .number { 
+    font-size: 2.5rem; 
+    font-weight: 600; 
+    color: var(--dark-bg);
+}
+
+.bar-gold {
+    height: 8px;
+    background: var(--gold);
+    width: 100%;
+    position: absolute;
+    bottom: 0; 
+    left: 0;
+}
+
+/**
+ * BOTÕES DE AÇÃO
+ */
+.action-buttons { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+    margin-top: 20px;
+}
+
+.btn-action-gold {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-action-gold:hover {
+    background: var(--gold-dark);
+}
+
+.btn-action-gray {
+    background: #e0e0e0;
+    color: #666;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-upgrade {
+    background: var(--dark-blue);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-upgrade:hover {
+    background: var(--gold);
+    color: var(--dark-blue);
+}
+
+/**
+ * MODAL DE PERFIL
+ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    /* Correção para Safari 9+ e iOS Safari */
+    -webkit-backdrop-filter: blur(5px); 
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active { 
+    display: flex; 
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px; top: 10px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #666;
+}
+
+.input-group { 
+    margin-bottom: 15px; 
+    text-align: left; 
+}
+
+.input-group label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold; 
+}
+
+.input-group input { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    box-sizing: border-box; 
+}
+
+.btn-save {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-save:hover {
+    background: var(--gold-dark);
+}

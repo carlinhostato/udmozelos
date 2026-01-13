@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Sócios - UDM</title>
+    <link rel="stylesheet" href="css/socios.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="img/mozeloslogo.png" alt="UDM Logo" class="logo-img">
+                <span class="logo-text"></span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Dashboard</a>
+                <a href="socios.html">Sócios</a>
+                <a href="equipamentos.html">Equipamentos</a>
+                <a href="reservas.html">Reservas</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>GESTÃO DE SÓCIOS</h2>
+
+        <div class="grid-socios">
+            <section class="form-section">
+                <h3>Adicionar Novo Sócio</h3>
+                <form id="form-socio">
+                    <div class="input-group">
+                        <label for="nome">Nome do Sócio</label>
+                        <input type="text" id="nome" placeholder="Nome Completo" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="exemplo@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="text" id="telefone" placeholder="9xxxxxxxx">
+                    </div>
+                    <div class="input-group">
+                        <label for="data_adesao">Data de Adesão</label>
+                        <input type="date" id="data_adesao" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="foto">Foto de Perfil (Opcional)</label>
+                        <input type="file" id="foto" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn-gold">Adicionar Sócio</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <h3>Sócios Registados</h3>
+                <div class="table-wrapper">
+                    <table id="tabela-socios">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Foto</th>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Adesão</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="modal-edicao" class="modal">
+        <div class="modal-content">
+            <h3>Editar Sócio</h3>
+            <form id="form-editar">
+                <input type="hidden" id="edit-id">
+
+                <div class="input-group">
+                    <label for="edit-nome">Nome</label>
+                    <input type="text" id="edit-nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-email">Email</label>
+                    <input type="email" id="edit-email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-telefone">Telefone</label>
+                    <input type="text" id="edit-telefone">
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-data">Data de Adesão</label>
+                    <input type="date" id="edit-data" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-foto">Nova Foto (Opcional)</label>
+                    <input type="file" id="edit-foto" accept="image/*">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save">Guardar Alterações</button>
+                    <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/socios.js"></script>
+</body>
+
+</html>

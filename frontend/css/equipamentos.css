@@ -1,0 +1,188 @@
+/* SISTEMA DE CORES E VARIÁVEIS */
+:root {
+    --gold: #c5a040;
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --bg-light: #f4f4f4;
+    --danger: #e74c3c;
+    --edit: #3498db;
+}
+
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    margin: 0; 
+    background: var(--bg-light); 
+    color: var(--black); 
+}
+
+.container { 
+    padding: 30px; 
+    max-width: 1300px; 
+    margin: auto; 
+}
+
+/* Título Principal */
+h2 { 
+    border-left: 5px solid var(--gold); 
+    padding-left: 15px; 
+    margin-bottom: 30px; 
+    text-transform: uppercase; 
+    font-size: 1.5rem; 
+}
+
+/**
+ * LAYOUT: GRELHA LATERAL
+ * Formulário à esquerda (350px) e Tabela à direita (flexível)
+ */
+.grid-layout { 
+    display: grid; 
+    grid-template-columns: 350px 1fr; 
+    gap: 30px; 
+    align-items: start;
+}
+
+/* Cartões (Cards) */
+.card-form, .card-list { 
+    background: white; 
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+}
+
+.card-form h3, .card-list h3 {
+    margin-top: 0;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* FORMULÁRIOS */
+label { 
+    display: block; 
+    margin-top: 15px; 
+    font-size: 0.85rem; 
+    color: #555; 
+    font-weight: bold; 
+}
+
+input, select { 
+    width: 100%; 
+    padding: 12px; 
+    margin-top: 5px; 
+    border: 1px solid #ddd; 
+    border-radius: 4px; 
+    box-sizing: border-box; 
+    font-size: 1rem;
+    background: #fff;
+}
+
+/* Botões Estilizados */
+.btn-save { 
+    width: 100%; 
+    background: var(--black); 
+    color: var(--gold); 
+    border: 2px solid var(--gold); 
+    padding: 12px; 
+    margin-top: 25px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-transform: uppercase;
+    transition: 0.3s; 
+    border-radius: 4px; 
+}
+
+.btn-save:hover { 
+    background: var(--gold); 
+    color: white; 
+}
+
+/**
+ * TABELA DE STOCK
+ */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    table-layout: fixed; /* Garante que as colunas não dancem */
+}
+
+th { 
+    text-align: left; 
+    padding: 15px; 
+    border-bottom: 2px solid var(--gold); 
+    background: #fafafa; 
+    font-size: 0.9rem;
+    color: #666;
+}
+
+td { 
+    padding: 15px; 
+    border-bottom: 1px solid #eee; 
+    font-size: 0.95rem;
+}
+
+/* Larguras das Colunas */
+th:nth-child(1), td:nth-child(1) { width: 40%; } /* Item */
+th:nth-child(2), td:nth-child(2) { width: 15%; text-align: center; } /* Qtd */
+th:nth-child(3), td:nth-child(3) { width: 25%; } /* Categoria */
+th:nth-child(4), td:nth-child(4) { width: 20%; text-align: center; } /* Ações */
+
+/* Botões de Ação na Tabela */
+.btn-action { 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+    margin: 0 5px;
+    transition: transform 0.2s; 
+}
+
+.btn-action:hover { 
+    transform: scale(1.2); 
+}
+
+.btn-edit { color: var(--edit); }
+.btn-delete { color: var(--danger); }
+
+/**
+ * MODAL DE EDIÇÃO
+ */
+.modal-overlay {
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+    background: white; 
+    width: 95%;
+    max-width: 400px; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-actions { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 25px; 
+}
+
+.btn-cancel { 
+    background: #eee; 
+    border: none; 
+    padding: 12px; 
+    cursor: pointer; 
+    flex: 1; 
+    border-radius: 4px; 
+    font-weight: bold; 
+}
+
+.btn-cancel:hover { background: #ddd; }

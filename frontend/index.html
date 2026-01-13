@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD Mozelos - Painel de Gestão</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar-gold">
+        <div class="nav-left">
+            <img src="img/mozeloslogo.png" alt="UDM Logo" class="logo-main">
+        </div>
+
+        <div class="nav-right">
+            <div class="user-panel">
+                <span>Olá, <strong id="nome-utilizador" onclick="abrirModalPerfil()"
+                        class="user-link">Carregando...</strong></span>
+                <button onclick="logout()" class="btn-logout-red">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">Gestão do Clube</h2>
+
+        <div id="area-fundador" class="painel-fundador-box">
+            <h3>👑 Painel do Fundador</h3>
+            <p>Envie um link de ativação para promover um funcionário a <strong>Administrador</strong>:</p>
+            <div class="fundador-flex">
+                <input type="email" id="email-promover" placeholder="Introduza o email do utilizador">
+                <button onclick="enviarConviteAdmin()" class="btn-fundador">Enviar Convite</button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="busca-global" placeholder="Pesquisar..." title="Pesquisar no sistema"
+                aria-label="Pesquisar">
+        </div>
+
+        <section class="stats-grid">
+            <div class="card-stat">
+                <h3>Sócios</h3>
+                <div class="number" id="stat-socios">0</div>
+                <div class="bar-gold"></div>
+            </div>
+
+            <div class="card-stat">
+                <h3>Equipamentos</h3>
+                <div class="number" id="stat-stock">0</div>
+                <div class="bar-gold"></div>
+            </div>
+
+            <div class="card-stat">
+                <h3>Reservas Ativas</h3>
+                <div class="number" id="stat-reservas">0</div>
+                <div class="bar-gold"></div>
+            </div>
+        </section>
+
+        <div class="action-buttons">
+            <button onclick="window.location.href='socios.html'" class="btn-action-gold">Gerir Painel UD
+                Mozelos</button>
+
+            <div id="area-upgrade-admin"></div>
+        </div>
+    </main>
+
+    <div id="modal-perfil" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModalPerfil()">&times;</span>
+            <h2>👤 O Meu Perfil</h2>
+            <form id="form-perfil">
+                <div class="input-group">
+                    <label for="perfil-nome">Nome Completo:</label>
+                    <input type="text" id="perfil-nome" required title="Nome do utilizador">
+                </div>
+                <div class="input-group">
+                    <label for="perfil-pass">Nova Password:</label>
+                    <input type="password" id="perfil-pass" placeholder="Deixar em branco para não alterar"
+                        title="Nova senha">
+                </div>
+                <button type="submit" class="btn-save">Guardar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard-stats.js"></script>
+</body>
+
+</html>

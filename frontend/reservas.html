@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - UDM</title>
+    <link rel="stylesheet" href="css/reservas.css">
+    <link rel="stylesheet" href="css/header.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="img/mozeloslogo.png" alt="UDM Logo" class="logo-img">
+                <span class="logo-text"></span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Dashboard</a>
+                <a href="socios.html">Sócios</a>
+                <a href="equipamentos.html">Equipamentos</a>
+                <a href="reservas.html">Reservas</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="header-title">
+            <h2>HISTÓRICO DE EMPRÉSTIMOS</h2>
+            <p>Faça a gestão de reservas e devoluções de equipamentos.</p>
+        </div>
+
+        <div class="reservas-grid">
+            <section class="card-reserva">
+                <h3>Efetuar Novo Empréstimo</h3>
+                <form id="form-reserva">
+                    <div class="input-group">
+                        <label for="select-socio">Selecionar Sócio</label>
+                        <select id="select-socio" title="Selecione o sócio para a reserva" required>
+                            <option value="">A carregar sócios...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="select-equipamento">Selecionar Equipamento</label>
+                        <select id="select-equipamento" title="Selecione o equipamento a ser emprestado" required>
+                            <option value="">A carregar itens...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="quantidade-reserva">Quantidade</label>
+                        <input type="number" id="quantidade-reserva" min="1" max="100" value="1" required>
+                    </div>
+
+                    <button type="submit" class="btn-reserva">Confirmar Reserva</button>
+                </form>
+            </section>
+
+            <section class="card-lista">
+                <h3>Reservas Ativas / Histórico</h3>
+                <div class="table-container">
+                    <table id="tabela-reservas">
+                        <thead>
+                            <tr>
+                                <th>Sócio</th>
+                                <th>Equipamento</th>
+                                <th>Qtd</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="modal-edicao-reserva" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Editar Estado da Reserva</h3>
+            </div>
+            <form id="form-editar-reserva" class="form-modal-padding">
+                
+                <input type="hidden" id="edit-reserva-id">
+
+                <div class="input-group">
+                    <label for="edit-socio-nome">Sócio</label>
+                    <input type="text" id="edit-socio-nome" title="Nome do sócio (apenas leitura)" disabled>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-equip-nome">Equipamento</label>
+                    <input type="text" id="edit-equip-nome" title="Equipamento reservado (apenas leitura)" disabled>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-status">Alterar Status</label>
+                    <select id="edit-status" class="status-select-edit" title="Selecione o novo estado da reserva">
+                        <option value="Ativo">Ativo</option>
+                        <option value="Devolvido">Devolvido</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel-modal" onclick="fecharModalReserva()">Cancelar</button>
+                    <button type="submit" class="btn-save-modal">Guardar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/reservas.js"></script>
+</body>
+</html>

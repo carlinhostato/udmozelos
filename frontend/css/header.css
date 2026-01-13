@@ -1,0 +1,85 @@
+/**
+ * TOKENS DE IDENTIDADE
+ * Definição da paleta cromática oficial e variações de contraste.
+ */
+:root {
+    --gold-primary: #c5a040;
+    --gold-dark: #a38535;
+    --black-matte: #1a1a1a;
+    --white: #ffffff;
+}
+
+/**
+ * COMPONENTE: HEADER PRINCIPAL
+ * Fixado no topo (sticky) para garantir navegação acessível durante o scroll.
+ */
+.main-header {
+    background-color: var(--gold-primary);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Centralizador de conteúdo com limite de largura e alinhamento flexível */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Área da marca: Integração entre o emblema gráfico e o nome do clube */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 50px; 
+    width: auto;
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.3));
+}
+
+.logo-text {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/**
+ * NAVEGAÇÃO: MENU PRINCIPAL
+ * Links estilizados com transformações suaves e feedback visual de estado.
+ */
+.main-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+/* Efeito de destaque ao passar o rato (Hover) */
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Destaque para a página atual (Active State) */
+.main-nav a.active {
+    background-color: var(--black-matte);
+    color: var(--gold-primary);
+}

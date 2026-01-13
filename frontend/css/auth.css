@@ -1,0 +1,132 @@
+/* Definindo as cores oficiais do clube */
+:root {
+    --gold: #b8860b;
+    --gold-dark: #966d08;
+    --dark: #966d08;
+    --white-transparent: rgba(255, 255, 255, 0.95);
+}
+
+/* Fundo da página com gradiente moderno */
+body {
+    background: linear-gradient(135deg, #966d08 0%, #333 100%);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Contentor principal (Card de Login/Registo) */
+.auth-container {
+    background: var(--white-transparent);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    
+    /* CORREÇÃO DO ERRO DE COMPATIBILIDADE SAFARI */
+    -webkit-backdrop-filter: blur(10px); 
+    backdrop-filter: blur(10px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Logotipo do Clube */
+.logo-img {
+    width: 100px;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    margin-bottom: 20px;
+}
+
+h2 { 
+    color: var(--dark); 
+    font-weight: 700; 
+    margin-bottom: 30px; 
+}
+
+/* Grupos de input */
+.input-group { 
+    position: relative; 
+    margin-bottom: 20px; 
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+    box-sizing: border-box; /* Garante que o padding não quebre o layout */
+}
+
+input:focus { 
+    border-color: var(--gold); 
+    box-shadow: 0 0 10px rgba(184, 134, 11, 0.2); 
+}
+
+/* Botão de Ação Principal */
+button {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(184, 134, 11, 0.4);
+}
+
+/* Links de alternância (Ir para Registo / Ir para Login) */
+.link {
+    display: block;
+    margin-top: 20px;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.link:hover { 
+    color: var(--gold); 
+    text-decoration: underline;
+}
+
+/* Resolve o erro da linha 15: Esconde o segundo form inicialmente */
+.hidden {
+    display: none;
+    margin-top: 20px;
+}
+
+/* Resolve o erro da linha 20: Estilo para o botão de confirmação */
+.btn-verify {
+    background-color: #28a745 !important; /* Verde para sucesso */
+    margin-top: 10px;
+}
+
+.btn-verify:hover {
+    background-color: #218838 !important;
+}

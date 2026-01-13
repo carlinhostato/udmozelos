@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipamentos - UDM</title>
+    <link rel="stylesheet" href="css/equipamentos.css">
+    <link rel="stylesheet" href="css/header.css">
+</head>
+
+<body>
+    <header class="main-header">
+    <div class="header-container">
+        <div class="logo-area">
+            <img src="img/mozeloslogo.png" alt="UDM Logo" class="logo-img">
+            <span class="logo-text"></span>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Dashboard</a>
+            <a href="socios.html">Sócios</a>
+            <a href="equipamentos.html">Equipamentos</a>
+            <a href="reservas.html">Reservas</a>
+        </nav>
+    </div>
+</header>
+
+ <main class="container">
+    <h2>GESTÃO DE EQUIPAMENTOS</h2>
+
+    <div class="grid-layout">
+        
+        <section class="card-form">
+            <h3>Registar Novo Item</h3>
+            <form id="form-equipamento">
+                <label for="nome-eq">Nome do Equipamento</label>
+                <input type="text" id="nome-eq" placeholder="Ex: Bola de Futebol" required>
+
+                <label for="qtd-eq">Quantidade Inicial</label>
+                <input type="number" id="qtd-eq" min="0" placeholder="0" required>
+
+                <label for="cat-eq">Categoria</label>
+                <select id="cat-eq">
+                    <option value="Treino">Treino</option>
+                    <option value="Jogo">Jogo</option>
+                    <option value="Acessório">Acessório</option>
+                </select>
+
+                <button type="submit" class="btn-save">Guardar Equipamento</button>
+            </form>
+        </section>
+
+        <section class="card-list">
+            <h3>Stock Atual</h3>
+            <div class="table-scroll">
+                <table id="tabela-equipamentos">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qtd</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div> </main>
+<div id="modal-edicao" class="modal-overlay">
+    <div class="modal-box">
+        <h3>Editar Equipamento</h3>
+        <form id="form-editar-equipamento">
+            <input type="hidden" id="edit-id">
+            
+            <div class="input-group">
+                <label for="edit-nome">Nome</label>
+                <input type="text" id="edit-nome" required>
+            </div>
+
+            <div class="input-group">
+                <label for="edit-qtd">Quantidade</label>
+                <input type="number" id="edit-qtd" required>
+            </div>
+
+            <div class="input-group">
+                <label for="edit-cat">Categoria</label>
+                <select id="edit-cat">
+                    <option value="Treino">Treino</option>
+                    <option value="Jogo">Jogo</option>
+                    <option value="Acessório">Acessório</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn-save">Guardar Alterações</button>
+                <button type="button" class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <script src="js/equipamentos.js"></script>
+</body>
+
+</html>
