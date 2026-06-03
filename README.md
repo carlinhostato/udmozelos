@@ -1,84 +1,140 @@
-# 🏟️ Sistema de Gestão UDM - União Desportiva de Mozelos
+# 🏟️ UDM Management System – União Desportiva de Mozelos
 
-Este projeto é uma plataforma de gestão interna para a **UDM**, permitindo o controlo centralizado de sócios, inventário de equipamentos e o fluxo completo de empréstimos e devoluções (reservas).
-
----
-
-## 🚀 Funcionalidades Principais
-
-### 📋 Gestão de Reservas (Módulo Atual)
-* **Novo Empréstimo:** Registo rápido associando um sócio a um equipamento com validação de stock.
-* **Controlo de Stock:** O sistema consome o stock no momento da reserva e repõe automaticamente ao marcar como "Devolvido".
-* **Histórico em Tempo Real:** Tabela dinâmica que lista todas as reservas ativas e concluídas.
-* **Edição via Modal:** Interface moderna para alteração de status sem recarregar a página.
-* **Eliminação Inteligente:** Permite remover registos com confirmação de segurança.
-
-### 👥 Sócios e Equipamentos
-* Listagem dinâmica vinda da base de dados.
-* Exibição do stock atualizado diretamente no menu de seleção.
+This project is an internal management platform for UDM, providing centralized control of members, equipment inventory, and the complete loan and return workflow (reservations).
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🚀 Main Features
 
-* **Frontend:** * HTML5 (Estrutura semântica)
-    * CSS3 (Design System baseado em variáveis e Flexbox/Grid)
-    * JavaScript Vanilla (Fetch API para comunicação assíncrona)
-* **Backend:** Node.js com Express
-* **Base de Dados:** MySQL
-* **Arquitetura:** REST API (JSON)
+### 📋 Reservation Management (Current Module)
 
----
+#### New Loan
 
-## ⚙️ Instalação e Configuração
+* Quick registration by linking a member to a piece of equipment with stock validation.
 
-Siga os passos abaixo para colocar o sistema de gestão UDM a funcionar no seu ambiente local.
+#### Stock Control
 
-### 1. Pré-requisitos
-Antes de começar, certifique-se de que tem instalado:
-* **Node.js** (Versão 16 ou superior)
-* **MySQL** (via XAMPP, WAMP ou Docker)
-* **Git** (opcional, para clonar o repositório)
+* The system deducts stock at the time of reservation and automatically restores it when the item is marked as **Returned**.
 
----
+#### Real-Time History
 
-### 2. Configuração da Base de Dados
-1. Abra o seu gestor de base de dados (ex: **phpMyAdmin** ou MySQL Workbench).
-2. Crie uma nova base de dados chamada `udm_gestao`.
-3. Importe o ficheiro SQL fornecido ou execute as queries de criação:
-   - Tabela `socios`
-   - Tabela `equipamentos`
-   - Tabela `reservas` (com as chaves estrangeiras configuradas).
+* Dynamic table displaying all active and completed reservations.
 
+#### Modal-Based Editing
 
+* Modern interface for updating reservation status without reloading the page.
+
+#### Smart Deletion
+
+* Allows records to be removed with a security confirmation prompt.
 
 ---
 
-### 3. Configuração do Servidor (Backend)
-1. Abra o terminal na pasta raiz do projeto (onde se encontra o ficheiro `package.json`).
-2. Instale as dependências necessárias:
-   ```bash
-   npm install
+## 👥 Members and Equipment
+
+* Dynamic listings retrieved directly from the database.
+* Updated stock quantities displayed in the equipment selection menu.
 
 ---
 
-## 🛠️ Manutenção e Suporte
+## 🛠️ Technologies Used
 
-Para garantir o bom funcionamento do sistema, verifique periodicamente:
-1. **Logs do Servidor:** Verifique o terminal onde o Node.js está a correr para capturar erros de SQL ou rotas inexistentes.
-2. **Consola do Navegador (F12):** Monitorize erros de rede ou de preenchimento de campos (como o erro de `null` resolvido anteriormente).
-3. **Integridade de Stock:** Sempre que eliminar uma reserva manualmente na base de dados, lembre-se de ajustar o stock do equipamento correspondente.
+### Frontend
 
-## 🤝 Contribuição
+* HTML5 (Semantic Structure)
+* CSS3 (Design System based on CSS Variables and Flexbox/Grid)
+* Vanilla JavaScript (Fetch API for asynchronous communication)
 
-Este é um projeto de gestão interna. Para sugerir melhorias ou reportar bugs:
-1. Crie um **Issue** no repositório.
-2. Submeta um **Pull Request** com as alterações propostas.
+### Backend
 
-## 📜 Licença
+* Node.js with Express
 
-Este projeto está sob a licença MIT. Pode ser utilizado e modificado para fins educativos e de gestão interna do clube.
+### Database
+
+* MySQL
+
+### Architecture
+
+* REST API (JSON)
 
 ---
 
-**União Desportiva de Mozelos** *Formação, Compromisso e Glória.* 📍 Mozelos, Portugal
+## ⚙️ Installation and Setup
+
+Follow the steps below to run the UDM Management System in your local environment.
+
+### 1. Prerequisites
+
+Before getting started, make sure you have the following installed:
+
+* Node.js (Version 16 or later)
+* MySQL (via XAMPP, WAMP, or Docker)
+* Git (optional, for cloning the repository)
+
+---
+
+### 2. Database Configuration
+
+1. Open your database management tool (e.g., phpMyAdmin or MySQL Workbench).
+2. Create a new database named `udm_gestao`.
+3. Import the provided SQL file or execute the database creation scripts:
+
+* `socios` (members table)
+* `equipamentos` (equipment table)
+* `reservas` (reservations table with foreign key constraints)
+
+---
+
+### 3. Server Configuration (Backend)
+
+Open a terminal in the project's root directory (where the `package.json` file is located).
+
+Install the required dependencies:
+
+```bash
+npm install
+```
+
+---
+
+## 🛠️ Maintenance and Support
+
+To ensure the system operates correctly, periodically check the following:
+
+### Server Logs
+
+Monitor the terminal where Node.js is running to identify SQL errors or missing routes.
+
+### Browser Console (F12)
+
+Monitor network-related errors or form validation issues (such as the previously resolved `null` error).
+
+### Stock Integrity
+
+Whenever a reservation is manually deleted from the database, remember to adjust the corresponding equipment stock accordingly.
+
+---
+
+## 🤝 Contribution
+
+This is an internal management project. To suggest improvements or report bugs:
+
+1. Create an Issue in the repository.
+2. Submit a Pull Request with the proposed changes.
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+It may be used and modified for educational purposes and for the club's internal management needs.
+
+---
+
+### União Desportiva de Mozelos
+
+**Training, Commitment, and Glory.**
+
+📍 Mozelos, Portugal
+
